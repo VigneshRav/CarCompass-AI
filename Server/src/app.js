@@ -1,0 +1,16 @@
+import express from 'express';
+import cors from 'cors';
+import { corsOptions } from './config/cors.js';
+import apiRoutes from './routes/index.js';
+import { errorHandler } from './middleware/errorHandler.js';
+
+const app = express();
+
+app.use(cors(corsOptions));
+app.use(express.json());
+
+app.use('/api', apiRoutes);
+
+app.use(errorHandler);
+
+export default app;
